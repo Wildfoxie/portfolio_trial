@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Instrument+Serif:ital,wght@0,400;1,400&family=JetBrains+Mono:ital,wght@0,300..700;1,300..700&display=swap');
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg: #040810; /* Deepest blue-black */
+  --bg2: #05050a; /* Midnight blue-gray */
+  --bg3: #000000; /* Deep steel-blue */
+  --border: rgba(128, 204, 255, 0.02); /* Extremely faint sky-blue border, almost borderless */
+  --text: #f0f9ff; /* Vibrant icy sky-white */
+  --muted: #9be9ff; /* Vibrant light sky-blue for meta info */
+  /* --accent: #ff003c; Energetic bright sky-cyan   */
+   --accent: #35d9fe; /*Energetic bright sky-cyan */
+
+  --accent2: #c084fc; /* Vibrant bright lavender violet */
+  --card: #0a0f1d;
+  --nav-bg: rgba(4, 8, 16, 0.82);
+  --shadow: rgba(0, 0, 0, 0.4);
+  --toggle-bg: #170f2a;
+  --toggle-border: rgba(147, 197, 253, 0.08);
+}
+
+[data-theme="light"] {
+  --bg: #f5f8ff; /* Soft fresh blue-white */
+  --bg2: #eef2ff; /* Gentle pale lavender-blue */
+  --bg3: #e0e7ff; /* Elegant soft slate-blue */
+  --border: rgba(99, 102, 241, 0.02); /* Extremely faint border */
+  --text: #0f172a; /* Solid deep navy charcoal */
+  --muted: #7346e5; /* Crisp indigo-violet for high legibility */
+  --accent: #0284c7; /* Strong rich ocean cyan */
+  --accent2: #7c3aed; /* Strong deep premium violet */
+  --card: #eef2ff;
+  --nav-bg: rgba(245, 248, 255, 0.84);
+  --shadow: rgba(0, 0, 0, 0.06);
+  --toggle-bg: #e2e8f0;
+  --toggle-border: rgba(0, 0, 0, 0.06);
+}
+
+/* Ensure focus outlines and active borders are exceptionally soft throughout */
+*:focus-visible {
+  outline: 2px solid rgba(32, 145, 145, 0.3) !important;
+  outline-offset: 2px;
+}
+*:focus:not(:focus-visible) {
+  outline: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+  overflow-x: hidden;
+}
+
+@theme {
+  --font-serif: "Instrument Serif", serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* Custom Micro Animations */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 15s linear infinite;
+}
+
+/* Theme transitioning class to smooth out background & boundary blinking */
+.theme-transitioning,
+.theme-transitioning * {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease !important;
+}
+
+/* Custom fluid scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
